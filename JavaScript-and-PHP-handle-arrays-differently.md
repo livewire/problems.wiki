@@ -1,6 +1,6 @@
-Problem deepness rating:
+Problem rating: `Simple ---------------*----- Deeeeep`
 
-`Simple ---------------*----- Deeeeep`
+---
 
 To understand this family of problems, you must first understand how PHP and JavaScript handle arrays:
 
