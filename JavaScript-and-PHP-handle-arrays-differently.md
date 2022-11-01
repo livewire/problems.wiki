@@ -1,3 +1,7 @@
+Problem deepness rating:
+
+`Simple ---------------*----- Deeeeep`
+
 To understand this family of problems, you must first understand how PHP and JavaScript handle arrays:
 
 In PHP, arrays can have numeric or string keys. In JS, arrays can only have numeric keys, and instead, you would use an object for string keys.
