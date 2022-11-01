@@ -214,8 +214,14 @@ Would refresh and the order would be preserved, but the indexes would now be:
 ];
 ```
 
-Most of the time, it's ok to re-index an unordered array, because generally, the developer applied some sort of sorting to arrays and didn't bother to re-index them. Typically hey wouldn't notice a difference.
+Most of the time, it's ok to re-index an unordered array, because generally, the developer applied some sort of sorting to arrays and didn't bother to re-index them. Typically they wouldn't notice a difference.
 
 However, in some cases, especially cases of mixed numeric and stringed keys, the associated keys MUST be preserved and re-indexing the numeric ones would cause odd or even damaging behavior.
 
-## Solution C: Preserve original PHP 
+## Solution C: Preserve the original PHP
+
+No matter what, we NEED to parse the JSON from PHP into JavaScript so that we can access the data in JavaScript.
+
+However, if we could not parse, but send a portion of the original JSON directly back to PHP as it came in, we wouldn't break the checksum AND would preserve array orders AND indexes.
+
+The only odd behavior now would be re-ordered arrays in the JavaScript representation of the component data. This seems fine to me and would certainly be the lesser of all the evils.
