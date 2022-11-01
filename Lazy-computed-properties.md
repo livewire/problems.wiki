@@ -1,3 +1,7 @@
+Problem rating: `Simple ---*------------------ Deeeeep`
+
+---
+
 Here's an example of a computed property in a Livewire component:
 
 ```php
