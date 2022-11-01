@@ -139,4 +139,6 @@ class LazyVariable implements Htmlable, Stringable, Jsonable, ArrayAccess
 
 Of course, the above class would contain a bunch of logic to evaluate and return the computed property.
 
-## Solution C?
+## Solution C: ???
+
+Short of precompiling and swapping the variable in the Blade view with something lazy (which is... um... not a good idea), I can't think of any other possible solution.
