@@ -49,12 +49,12 @@ Term | Definition
 **Subsequent Response** | The Ajax response sent by Laravel after a dedicated Livewire component update
 **Snapshot** | The JSON object used to store the state of a Livewire component in JavaScript and re-build it back up in PHP
 **Checksum** | A hash used to verify that a snapshot wasn't tampered with in JavaScript
-**State** | The "frozen|dehydrated|snapshotted" state of a Livewire component. Containing both the data and metadata for a given component.
+**State** | The "frozen|dehydrated|snapshotted" state of a Livewire component. Containing both the data and metadata for a given component
 **Data** | The public property data associated with a Livewire component. This data is both accessible from PHP AND JavaScript
 **Metadata** | Additional data associated with public properties on a Livewire component, used to re-build the JavaScript data back into PHP rich types
 **Methods** | A list of available methods to call on a component. Usually, these are public methods defined on the component class
-**Diff** | A list of updates to perform on the component's data during a request. Generated and triggered by JavaScript (usually with `wire:model`) to be updated on the PHP server.
-**Calls** | A list of method calls (containing names and parameters) to make on the Livewire component (usually from things like `wire:click`) after it's "hydrated" on the backend during a subsequent request.
+**Diff** | A list of updates to perform on the component's data during a request. Generated and triggered by JavaScript (usually with `wire:model`) to be updated on the PHP server
+**Calls** | A list of method calls (containing names and parameters) to make on the Livewire component (usually from things like `wire:click`) after it's "hydrated" on the backend during a subsequent request
 **Morphing DOM** | The process of swapping a component's HTML rendered on the page with new HTML from the server (from an update). Rather than entirely replacing the old HTML with the new HTML, Livewire uses a process called "morphing" to intelligently crawl the DOM and compare it with the new HTML for changes. It will only make an update when there is a difference between the HTML on the page, and the HTML from the server
 
 
