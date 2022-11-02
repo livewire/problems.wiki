@@ -2,6 +2,8 @@ Understanding Livewire's request lifecycle is the bedrock of your understanding 
 
 I know this flowchart is verbose, but give it a read through, it really is the best description I could come up with.
 
+## The request lifecycle
+
 ```mermaid
 sequenceDiagram
 participant Server
@@ -33,6 +35,8 @@ Note right of Browser: Livewire swaps the current component's HTML on <br/>the p
 Ok, now that you've seen the request lifecycle and have been exposed to the core mechanisms behind Livewire.
 
 Here's a glossary of terms you need to understand to contribute to the core, or even hold a conversation about.
+
+## Glossary of terms
 
 Term | Definition
 --- | ---
