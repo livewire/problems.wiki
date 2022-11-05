@@ -67,7 +67,7 @@ Given a Livewire component class: App\Http\Livewire\Posts\CreatePost::class
 
 ```mermaid
 graph TD;
-    A[App\Http\Livewire\Posts\CreatePost] --> |remove the configured `livewire.class_namespace` App\Http\Livewire by default| B[Posts\CreatePost]
+    A[App\Http\Livewire\Posts\CreatePost] --> |remove the configured `livewire.class_namespace` \(App\Http\Livewire\) by default| B[Posts\CreatePost]
     B --> |convert backslashes to dots| C[Posts.CreatePost]
     C --> |convert to kebab-notation| D[posts.create-post]
 ```
