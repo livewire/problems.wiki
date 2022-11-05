@@ -111,11 +111,33 @@ So let's say running `md5('App\DifferentPart\SomeComponent::class')` we get: `a7
 
 Can we use THAT for the name?
 
+No, because how would we convert it back into the class name? It's a hash, so it's only one way.
 
+EDIT: Well, because we KNOW all the registered components, we can run through that list, re-hash them, compare and find a match. This is actually a decent solution to the problem and is probably the way we should go lololol. I had to write all this down to think that through lol. If I had a nickel...
 
+B) Encrypt it
+Because we couldn't reverse the hash and turn a name back into a class, what if we two-way encrypt it using something like:
 
+`Hash::make('App\DifferentPart\SomeComponent')` to get: `$2y$10$M3BpPO9DZVmlU/IYDbdJherlBxIDfQU0hUOEZUa5iWoaIvnNSi1ZW`
 
-- People want multiple folders in their app namespace to auto-load components from
-- You can register component name aliases
-- you can explicitly declare a name for a component (using `Livewire::component`) OR one will be generated for you
-- generating a component name works with our convention of App\Http\Livewire
+NOW we can reverse it back into the class name.
+
+Yes, that's true, but there are two problems with this strategy:
+
+A) Encrypting in a secure way (like this is, using the App's key) is slow
+B) The size of the string is always larger (sometimes multiples) than the original name. Not a huge deal, but those bytes add up in payload sizes.
+C) We are giving an attacker more surface area to reverse engineer the encryption, extract the App's key and now have made the entire Laravel app susceptible to session manipulation attacks (and probably more)
+
+C) Generate a key and put it in a persistent lookup
+
+Ok, rather than encrypting, we COULD generate a random string for the name and create some kind of key-value lookup in the backend. Maybe it's a manifest file that looks like:
+
+```
+[
+    'ah3' => ''App\DifferentPart\SomeComponent'',
+]
+```
+
+Now we can use the string `'ah3'` as the component name and use this lookup file to convert back and forth between the component name and class name.
+
+THIS is a problem because if an app uses a load-balancer, we would need this lookup to be shared across instances and because we generated this key randomly in a non-deterministic way, the only way to share it would be to physically share it, which would cost us on the performance side (using a shared cache, database, or worse...)
